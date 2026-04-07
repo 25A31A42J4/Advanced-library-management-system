@@ -1,0 +1,78 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+class Book {
+public:
+    int id;
+    string name;
+    string author;
+
+    void addBook() {
+        ofstream file("books.txt", ios::app);
+        cout << "Enter Book ID: ";
+        cin >> id;
+        cin.ignore();
+        cout << "Enter Book Name: ";
+        getline(cin, name);
+        cout << "Enter Author Name: ";
+        getline(cin, author);
+
+        file << id << "|" << name << "|" << author << endl;
+        file.close();
+
+        cout << "Book added successfully!\n";
+    }
+
+    void viewBooks() {
+        ifstream file("books.txt");
+        string line;
+        cout << "\n--- Book List ---\n";
+        while (getline(file, line)) {
+            cout << line << endl;
+        }
+        file.close();
+    }
+
+    void searchBook() {
+        ifstream file("books.txt");
+        string line;
+        int searchId;
+        cout << "Enter Book ID to search: ";
+        cin >> searchId;
+
+        while (getline(file, line)) {
+            if (stoi(line.substr(0, line.find("|"))) == searchId) {
+                cout << "Book Found: " << line << endl;
+                file.close();
+                return;
+            }
+        }
+        cout << "Book not found!\n";
+        file.close();
+    }
+};
+
+int main() {
+    Book b;
+    int choice;
+
+    while (true) {
+        cout << "\n===== Library System =====\n";
+        cout << "1. Add Book\n";
+        cout << "2. View Books\n";
+        cout << "3. Search Book\n";
+        cout << "4. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: b.addBook(); break;
+            case 2: b.viewBooks(); break;
+            case 3: b.searchBook(); break;
+            case 4: return 0;
+            default: cout << "Invalid choice!\n";
+        }
+    }
+}
